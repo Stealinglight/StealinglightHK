@@ -8,7 +8,7 @@
 **Type**: Cinematography Portfolio Website / Single Page Application
 **Language**: TypeScript
 **Runtime**: Node.js 22 (bun for local dev, npm for CI/Amplify)
-**Framework**: React 19 + Vite 7
+**Framework**: React 19 + Vite 8
 **Styling**: Tailwind CSS 4 (via `@tailwindcss/vite` plugin)
 **Animation**: Motion (framer-motion successor)
 **Purpose**: Professional cinematography portfolio showcasing 19 film and video projects
@@ -98,12 +98,12 @@ stealinglightHK/
 
 - **React 19**: UI framework with hooks
 - **TypeScript**: Type-safe development (ES2022 target, strict mode)
-- **Vite 7**: Build tool and dev server
+- **Vite 8**: Build tool and dev server
 - **Tailwind CSS 4**: Utility-first CSS via `@tailwindcss/vite` plugin (no PostCSS config needed)
 
 ### Animation
 
-- **Motion 12**: Animation library (framer-motion successor) for scroll-triggered reveals
+- **Motion 15**: Animation library (framer-motion successor) for scroll-triggered reveals
 - **tw-animate-css**: Tailwind animation utilities
 
 ### Forms & Notifications
@@ -123,7 +123,7 @@ stealinglightHK/
 
 ### Development
 
-- **ESLint 9**: Flat config format (`eslint.config.js`) — no legacy `.eslintrc`
+- **ESLint 10**: Flat config format (`eslint.config.js`) — no legacy `.eslintrc`
 - **Prettier**: Code formatting
 - **Husky + lint-staged**: Pre-commit hooks
 - **Commitlint**: Conventional commit message enforcement
@@ -161,7 +161,7 @@ stealinglightHK/
 ### Code Style
 
 - TypeScript strict mode
-- ESLint flat config with typescript-eslint, react, react-hooks, security plugins
+- ESLint flat config with typescript-eslint, react-hooks, security plugins
 - Prettier: single quotes, semicolons, 2-space indent, 100 char width
 - Conventional commits enforced (lowercase subject, max 72 chars)
 
@@ -205,7 +205,8 @@ bun run test:ui  # Interactive Playwright UI
 
 ```bash
 cd infra
-npm install
+npm ci
+npm ci --prefix lambda/contact --omit=dev
 npm run build                    # Compile TypeScript
 npm run synth                    # Generate CloudFormation templates
 CONTACT_EMAIL=x@y.com npx cdk deploy --all  # Deploy all stacks
@@ -221,7 +222,7 @@ npm test                         # Jest tests
 ### eslint.config.js (Flat Config)
 
 - Base: `@eslint/js` recommended, `typescript-eslint` recommended
-- Plugins: `react` (flat), `react-hooks` (flat), `security`
+- Plugins: `react-hooks` (flat), `security`
 - Custom: `no-console` warn (except warn/error), unused vars with `^_` ignored
 - Lambda override: allows `console.log` for CloudWatch logging
 

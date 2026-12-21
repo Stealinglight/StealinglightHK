@@ -43,11 +43,23 @@ export class ContactStack extends cdk.Stack {
     // Lambda function for contact form
     // Handler code extracted to lambda/contact/index.js for testability and maintainability
     // Rate limiting handled by API Gateway (throttlingRateLimit/throttlingBurstLimit in deployOptions)
+    const contactAssetPath = path.join(__dirname, '../lambda/contact');
+    try {
+      require.resolve(path.join(contactAssetPath, 'node_modules/@aws-sdk/client-ses'));
+    } catch {
+      throw new Error(
+        'Contact Lambda dependencies missing. Run npm ci --omit=dev in infra/lambda/contact before CDK commands.'
+      );
+    }
+
     const contactFunction = new lambda.Function(this, 'ContactFunction', {
       runtime: lambda.Runtime.NODEJS_22_X,
       handler: 'index.handler',
       logGroup,
-      code: lambda.Code.fromAsset(path.join(__dirname, '../lambda/contact')),
+      code: lambda.Code.fromAsset(contactAssetPath, {
+        ignoreMode: cdk.IgnoreMode.GIT,
+        exclude: ['/*', '!/index.js', '!/node_modules/', '/node_modules/.package-lock.json'],
+      }),
       environment: {
         CONTACT_EMAIL: props.contactEmail,
         ALLOWED_ORIGINS: allowedOrigins.join(','),

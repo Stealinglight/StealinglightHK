@@ -57,13 +57,13 @@ Located in `.github/workflows/`
 
 ### Dependency Scanning (security.yml)
 
-**Tool:** npm audit
+**Tools:** npm audit and bun audit
 
 **Triggers:** Every PR, push to main, weekly schedule
 
 **Threshold:** High severity (fails build if high/critical vulnerabilities found)
 
-**Coverage:** Root project + infra directory
+**Coverage:** Root npm and Bun lockfiles, infrastructure and contact Lambda npm lockfiles
 
 ### Static Analysis (security.yml)
 

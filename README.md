@@ -5,7 +5,7 @@
 
 ![React](https://img.shields.io/badge/React_19-d4a853?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-d4a853?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite_7-d4a853?style=flat-square&logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-d4a853?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-d4a853?style=flat-square&logo=tailwindcss&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-d4a853?style=flat-square&logo=amazonwebservices&logoColor=white)
 
@@ -73,7 +73,7 @@ graph TD
 
 | Layer     | Technology                                                  |
 | --------- | ----------------------------------------------------------- |
-| Framework | React 19, TypeScript, Vite 7                                |
+| Framework | React 19, TypeScript, Vite 8                                |
 | Styling   | Tailwind CSS 4, custom cinematic theme                      |
 | Animation | Motion (framer-motion), CSS animations                      |
 | Forms     | Controlled inputs with useState, Sonner toast notifications |
@@ -180,7 +180,7 @@ Infrastructure is managed with AWS CDK. See [infra/DEPLOYMENT.md](./infra/DEPLOY
 | Workflow                                                                                         | Trigger                  | What it does                              |
 | ------------------------------------------------------------------------------------------------ | ------------------------ | ----------------------------------------- |
 | [E2E Tests](https://github.com/Stealinglight/StealinglightHK/actions/workflows/test.yml)         | PR, push to main         | Playwright tests against production build |
-| [Security Scan](https://github.com/Stealinglight/StealinglightHK/actions/workflows/security.yml) | PR, push to main, weekly | npm audit + CodeQL static analysis        |
+| [Security Scan](https://github.com/Stealinglight/StealinglightHK/actions/workflows/security.yml) | PR, push to main, weekly | npm and Bun audits + CodeQL               |
 
 ## License
 
