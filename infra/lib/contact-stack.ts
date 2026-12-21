@@ -43,7 +43,7 @@ export class ContactStack extends cdk.Stack {
     // Lambda function for contact form
     // Handler code extracted to lambda/contact/index.js for testability and maintainability
     // Rate limiting handled by API Gateway (throttlingRateLimit/throttlingBurstLimit in deployOptions)
-    const contactAssetPath = path.join(__dirname, '../lambda/contact');
+    const contactAssetPath = path.join(__dirname, '../../lambda/contact');
     try {
       require.resolve(path.join(contactAssetPath, 'node_modules/@aws-sdk/client-ses'));
     } catch {

@@ -1,5 +1,5 @@
 {
-  "app": "node --require ts-node/register bin/app.ts",
+  "app": "npm run build --silent && node dist/bin/app.js",
   "watch": {
     "include": ["**"],
     "exclude": [

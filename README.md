@@ -88,7 +88,7 @@ graph TD
 
 ### Prerequisites
 
-- [Node.js 22](https://nodejs.org/) (LTS)
+- [Node.js 22](https://nodejs.org/) (22.22.1 or newer for lint-staged, tested on 22.24.0)
 - [Bun](https://bun.sh) (local development) or npm (CI-compatible)
 
 ### Installation
@@ -96,8 +96,11 @@ graph TD
 ```bash
 git clone https://github.com/Stealinglight/StealinglightHK.git
 cd StealinglightHK
+nvm use        # if using nvm
 bun install    # or: npm install
 ```
+
+Run `npm run typecheck` to check the app and Vite config with TypeScript 7. The root `typescript` package stays on 6 for the ESLint parser, so a bare `tsc` may select the older compiler. CDK builds with TypeScript 7 before running the compiled app.
 
 ### Development
 
