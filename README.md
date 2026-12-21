@@ -5,7 +5,7 @@
 
 ![React](https://img.shields.io/badge/React_19-d4a853?style=flat-square&logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-d4a853?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite_7-d4a853?style=flat-square&logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_8-d4a853?style=flat-square&logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-d4a853?style=flat-square&logo=tailwindcss&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-d4a853?style=flat-square&logo=amazonwebservices&logoColor=white)
 
@@ -73,7 +73,7 @@ graph TD
 
 | Layer     | Technology                                                  |
 | --------- | ----------------------------------------------------------- |
-| Framework | React 19, TypeScript, Vite 7                                |
+| Framework | React 19, TypeScript, Vite 8                                |
 | Styling   | Tailwind CSS 4, custom cinematic theme                      |
 | Animation | Motion (framer-motion), CSS animations                      |
 | Forms     | Controlled inputs with useState, Sonner toast notifications |
@@ -88,7 +88,7 @@ graph TD
 
 ### Prerequisites
 
-- [Node.js 22](https://nodejs.org/) (LTS)
+- [Node.js 22](https://nodejs.org/) (22.22.1 or newer for lint-staged, tested on 22.24.0)
 - [Bun](https://bun.sh) (local development) or npm (CI-compatible)
 
 ### Installation
@@ -96,8 +96,11 @@ graph TD
 ```bash
 git clone https://github.com/Stealinglight/StealinglightHK.git
 cd StealinglightHK
+nvm use        # if using nvm
 bun install    # or: npm install
 ```
+
+Run `npm run typecheck` to check the app and Vite config with TypeScript 7. The root `typescript` package stays on 6 for the ESLint parser, so a bare `tsc` may select the older compiler. CDK builds with TypeScript 7 before running the compiled app.
 
 ### Development
 
@@ -180,7 +183,7 @@ Infrastructure is managed with AWS CDK. See [infra/DEPLOYMENT.md](./infra/DEPLOY
 | Workflow                                                                                         | Trigger                  | What it does                              |
 | ------------------------------------------------------------------------------------------------ | ------------------------ | ----------------------------------------- |
 | [E2E Tests](https://github.com/Stealinglight/StealinglightHK/actions/workflows/test.yml)         | PR, push to main         | Playwright tests against production build |
-| [Security Scan](https://github.com/Stealinglight/StealinglightHK/actions/workflows/security.yml) | PR, push to main, weekly | npm audit + CodeQL static analysis        |
+| [Security Scan](https://github.com/Stealinglight/StealinglightHK/actions/workflows/security.yml) | PR, push to main, weekly | npm and Bun audits + CodeQL               |
 
 ## License
 

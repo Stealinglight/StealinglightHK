@@ -15,9 +15,10 @@ This infrastructure includes:
 
 ```bash
 cd infra
-npm install
+npm ci
+npm ci --omit=dev --prefix lambda/contact
 export CONTACT_EMAIL="your-email@example.com"
-cdk deploy --all
+npm run deploy
 ```
 
 See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
@@ -56,7 +57,7 @@ See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
 ### Contact Form Stack
 
 - **API Gateway REST API**: With proper CORS (no wildcards)
-- **Lambda (Node.js 20)**: Inline handler for contact form
+- **Lambda (Node.js 22)**: Handler and locked production dependencies in `lambda/contact`
 - **SES integration**: Sends emails to configured address
 - **Throttling**: 10 req/s rate limit, 20 burst limit
 

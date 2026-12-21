@@ -1,6 +1,5 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import security from 'eslint-plugin-security';
 import globals from 'globals';
@@ -27,21 +26,13 @@ export default [
   // React config for TS/TSX files
   {
     files: ['**/*.{ts,tsx}'],
-    ...react.configs.flat.recommended,
-    ...react.configs.flat['jsx-runtime'],
     languageOptions: {
-      ...react.configs.flat.recommended.languageOptions,
       globals: {
         ...globals.browser,
         ...globals.es2022,
       },
     },
-    settings: {
-      react: { version: 'detect' },
-    },
     rules: {
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
       'no-console': ['warn', { allow: ['warn', 'error'] }],

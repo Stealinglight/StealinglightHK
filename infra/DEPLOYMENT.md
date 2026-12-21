@@ -3,8 +3,7 @@
 ## Prerequisites
 
 - AWS CLI configured with appropriate credentials
-- Node.js 18+ installed
-- AWS CDK CLI installed (`npm install -g aws-cdk`)
+- Node.js 22 installed
 
 ## Environment Setup
 
@@ -24,14 +23,15 @@ export AWS_REGION="us-west-2"
 
 ```bash
 cd infra
-npm install
-cdk bootstrap
+npm ci
+npm ci --omit=dev --prefix lambda/contact
+npm run cdk -- bootstrap
 ```
 
 ### 2. Deploy Infrastructure
 
 ```bash
-cdk deploy --all
+npm run cdk -- deploy --all
 ```
 
 This creates:
@@ -67,8 +67,10 @@ Push to GitHub - Amplify auto-deploys on push to `main`.
 
 ```bash
 cd infra
-cdk diff        # Preview changes
-cdk deploy --all  # Apply changes
+npm ci
+npm ci --omit=dev --prefix lambda/contact
+npm run cdk -- diff        # Preview changes
+npm run cdk -- deploy --all  # Apply changes
 ```
 
 ## Stack Outputs

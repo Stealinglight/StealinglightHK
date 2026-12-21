@@ -66,10 +66,10 @@ const amplifyStack = new AmplifyHostingStack(app, `${appName}-amplify`, {
 });
 
 // Ensure Amplify stack deploys after ContactStack
-amplifyStack.addDependency(contactStack);
+amplifyStack.addStackDependency(contactStack);
 
 // Ensure Amplify stack deploys after MediaStack (consumes its CloudFront domain)
-amplifyStack.addDependency(mediaStack);
+amplifyStack.addStackDependency(mediaStack);
 
 // Apply tag compliance to all stacks
 const requiredTags = {

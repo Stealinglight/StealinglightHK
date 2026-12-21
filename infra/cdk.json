@@ -1,5 +1,5 @@
 {
-  "app": "npx ts-node --prefer-ts-exts bin/app.ts",
+  "app": "npm run build --silent && node dist/bin/app.js",
   "watch": {
     "include": ["**"],
     "exclude": [
@@ -27,6 +27,7 @@
     "@aws-cdk/aws-cloudfront:defaultSecurityPolicyTLSv1.2_2021": true,
     "@aws-cdk/aws-apigateway:disableCloudWatchRole": false,
     "@aws-cdk/core:stackRelativeExports": true,
+    "@aws-cdk/core:defaultCrossStackReferences": "strong",
     "@aws-cdk/aws-ecs:arnFormatIncludesClusterName": true,
     "@aws-cdk/aws-lambda:recognizeVersionProps": true,
     "@aws-cdk/aws-cloudfront:ssmOriginAccessIdentityEnabled": true
